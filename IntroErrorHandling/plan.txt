@@ -1,0 +1,35 @@
+1. Exceptions: hva skjer når programmet feiler?
+Hva er exceptions? — Feilobjekter som kastes og avbryter vanlig programflyt.
+Exception-objektet — Har type og informasjon, særlig Message, men meldingen er ofte mer for utviklere enn brukere.
+Exception-hierarki — Exceptions er klasser som arver fra hverandre; mest spesifikk type må håndteres først.
+
+2. try/catch/finally: hvordan håndterer vi exceptions?
+try/catch grunnleggende — try er kode som kan feile, catch er håndtering når noe kastes.
+Flere catch-blokker — Ulike exception-typer kan håndteres forskjellig.
+FileNotFoundException, IOException, Exception — Konkret eksempel på spesifikk, mer generell og helt generell exception.
+finally — Kjøres uansett om det gikk bra eller galt, typisk for opprydding.
+
+3. Når bør vi bruke exceptions?
+Når exceptions passer — Uventede tekniske feil, programmeringsfeil og situasjoner programmet ikke normalt kan fortsette fra.
+Når exceptions passer dårlig — Forventede brukerfeil og validering, for eksempel ugyldig alder.
+
+4. Age: et lite objekt som beskytter seg selv
+Age som eksempel — En liten type med én verdi og én tydelig regel: alder må være mellom 0 og 130.
+Age med validering i constructor — Objektet beskytter seg selv ved å kaste exception hvis verdien er ugyldig.
+Styrke ved constructor-exception — Det blir umulig å lage et ugyldig Age-objekt.
+Svakhet ved constructor-exception — En vanlig brukerfeil blir håndtert som exception-flyt.
+
+5. Result som alternativ til exceptions ved forventede feil
+AgeResult som hardkodet result-type — Første steg: en konkret result-type som enten inneholder en Age eller en feilmelding.
+Age.Create(...) — Private constructor + public static factory-metode som validerer og returnerer AgeResult.
+Forventet feil som data — Ugyldig alder returneres som et resultat, ikke som en exception.
+Sammenligne constructor og Create — Begge beskytter objektet, men de kommuniserer feil på ulik måte.
+
+6. Fra konkret result-type til generisk Result<T>
+Fra AgeResult til Result<T> — Når vi ser mønsteret, kan vi lage samme struktur generisk.
+Generics-repetisjon — Result<Age> betyr samme idé som List<Age>, bare at resultatet er én verdi eller én feil.
+Result<T> som gjenbrukbar type — Samme result-struktur kan brukes for Age, GameColor, PlayerName, EmailAddress osv.
+
+7. Hvorfor dette blir viktig videre
+Kobling til API senere — Valideringsfeil kan bli BadRequest, mens uventede exceptions kan bli tekniske serverfeil.
+KI-avslutning — Bruk KI til å forklare exceptions, foreslå tester og sammenligne exception vs result, men be om enkel nybegynnervennlig kode.
