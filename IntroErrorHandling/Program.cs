@@ -1,3 +1,10 @@
 ﻿using IntroErrorHandling;
 
-Demo.Run6();
+try
+{
+    Demo.Run8();
+}
+catch(Exception e)
+{
+    throw e;
+}

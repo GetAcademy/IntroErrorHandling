@@ -127,5 +127,69 @@ namespace IntroErrorHandling
             }
             Console.WriteLine("Ferdig");
         }
+
+        public static void Run7()
+        {
+            while (true)
+            {
+                Console.WriteLine("Farger: " + GameColorNullable.ValidColorNames);
+                Console.Write("Velg en farge: ");
+                var colorName = Console.ReadLine();
+                var gameColor = GameColorNullable.Create(colorName);
+                if (gameColor == null)
+                {
+                    Console.WriteLine("Ugyldig farge: " + colorName);
+                }
+                else
+                {
+                    var consoleColor = Enum.Parse<ConsoleColor>(gameColor.Name, true);
+                    WriteLineWithColor(consoleColor, colorName);
+                }
+            }
+        }
+
+        private static void WriteLineWithColor(ConsoleColor color, string text)
+        {
+            var selectedColor = Console.ForegroundColor;
+            Console.ForegroundColor = color;
+            Console.WriteLine(text);
+            Console.ForegroundColor = selectedColor;
+        }
+
+        public static void Run8()
+        {
+            Console.WriteLine("Starter Run8");
+            try
+            {
+                A();
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            Console.WriteLine("Fullført Run8");
+        }
+
+        private static void A()
+        {
+            Console.WriteLine("Starter A");
+            try
+            {
+                B();
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+            Console.WriteLine("Fullført A");
+        }
+
+        private static void B()
+        {
+            Console.WriteLine("Starter B");
+            throw new Exception("Noe feil");
+            Console.WriteLine("Fullført B");
+        }
     }
 }
