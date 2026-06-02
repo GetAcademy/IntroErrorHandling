@@ -73,7 +73,19 @@ namespace IntroErrorHandling
             {
                 Console.WriteLine("Noe uventet gikk galt.");
             }
+        }
 
+        public static void Run4()
+        {
+            try
+            {
+                var age = new Age(-1);
+                Console.WriteLine(age.Value);
+            }
+            catch (ArgumentOutOfRangeException e)
+            {
+                Console.WriteLine(e.Message);
+            }
         }
     }
 }
