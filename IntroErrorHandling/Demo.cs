@@ -77,15 +77,55 @@ namespace IntroErrorHandling
 
         public static void Run4()
         {
+            Console.Write("Skriv en alder: ");
+            var ageStr = Console.ReadLine();
             try
             {
-                var age = new Age(-1);
+                var age = new AgeWithException(int.Parse(ageStr));
                 Console.WriteLine(age.Value);
             }
             catch (ArgumentOutOfRangeException e)
             {
                 Console.WriteLine(e.Message);
             }
+            finally
+            {
+                Console.WriteLine("Ferdig");
+            }
+        }
+
+        public static void Run5()
+        {
+            Console.Write("Skriv en alder: ");
+            var ageStr = Console.ReadLine();
+            var ageResult = AgeWithHardcodedResult.Create(int.Parse(ageStr));
+
+            if (ageResult.IsSuccess)
+            {
+                Console.WriteLine(ageResult.Value);
+            }
+            else
+            {
+                Console.WriteLine(ageResult.ErrorMessage);
+            }
+            Console.WriteLine("Ferdig");
+        }
+
+        public static void Run6()
+        {
+            Console.Write("Skriv en alder: ");
+            var ageStr = Console.ReadLine();
+            var ageResult = AgeWithGeneralResult.Create(int.Parse(ageStr));
+
+            if (ageResult.IsSuccess)
+            {
+                Console.WriteLine(ageResult.Value);
+            }
+            else
+            {
+                Console.WriteLine(ageResult.ErrorMessage);
+            }
+            Console.WriteLine("Ferdig");
         }
     }
 }

@@ -1,3 +1,3 @@
 ﻿using IntroErrorHandling;
 
-Demo.Run4();
+Demo.Run6();
